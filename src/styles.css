@@ -1,0 +1,64 @@
+@import "tailwindcss";
+
+@theme {
+    --font-helvetica: "Helvetica Neue", sans-serif;
+    --bg-input: #F7F7F7;
+    --bg-nav: #B3B3B380;
+    --no: #C1C1C1;
+    --breakpoint-xl: 82rem; /*На 32px больше дефолтных 1280px.*/
+}
+
+@layer utilities {
+    .li-hover-effect {
+        @apply before:content-['']
+        before:absolute
+        before:left-0
+        before:bottom-px
+        before:w-0
+        before:h-px
+
+        before:bg-black
+        before:transition-[width]
+        before:duration-300
+        hover:before:w-full
+        cursor-pointer;
+    }
+
+    .sign-for-sneakers-1 {
+        @apply
+        after:absolute
+        after:left-4
+        after:top-4
+
+        after:bg-white
+        after:bg-[url('./assets/images/icon_star.svg')]
+        after:bg-no-repeat
+        after:bg-position-[8px_4px]
+
+        after:pl-8
+        after:pr-3.5
+        after:py-1.25
+        after:rounded-4xl
+    }
+
+    .size-for-sneakers {
+        @apply
+        flex
+        items-center
+        justify-center
+        h-9
+
+        font-semibold
+        rounded-sm
+        cursor-pointer
+        border
+        border-(--no)
+        peer-checked:border-black
+        hover:border-black
+        peer-disabled:text-(--no)
+        peer-disabled:hover:border-(--no)
+        peer-disabled:bg-neutral-100
+        peer-disabled:cursor-default
+    }
+}
+
